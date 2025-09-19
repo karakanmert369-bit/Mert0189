@@ -1,0 +1,38 @@
+// initial state safer for SSR
+const [items, setItems] = useState(() => {
+  if (typeof window !== "undefined") {
+    const saved = localStorage.getItem("swap_items_v1");
+    if (saved) return JSON.parse(saved);
+  }
+  return [
+    {
+      id: 1,
+      title: "Vintage denim jacket",
+      size: "M",
+      condition: "Good",
+      tags: ["jacket", "denim", "vintage"],
+      location: "Copenhagen",
+      image: null,
+      owner: "Anna",
+      wants: "sweater, skirt",
+    },
+    {
+      id: 2,
+      title: "Black mini skirt",
+      size: "S",
+      condition: "Like new",
+      tags: ["skirt", "black"],
+      location: "Aarhus",
+      image: null,
+      owner: "Jonas",
+      wants: "jeans, jacket",
+    },
+  ];
+});
+
+// save only if window exists
+useEffect(() => {
+  if (typeof window !== "undefined") {
+    localStorage.setItem("swap_items_v1", JSON.stringify(items));
+  }
+}, [items]);
